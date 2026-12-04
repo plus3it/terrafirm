@@ -37,8 +37,7 @@ jobs:
           - al2023
           - alma9
           - centos9stream
-          # fails due to lack of disk space in rootVol
-          # - ol8
+          - ol8
           - ol9
           - rhel8
           - rhel9

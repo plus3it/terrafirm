@@ -34,6 +34,10 @@ userdata_log_s3_prefix="s3://$build_slug/$build_label"
 virtualenv_base=/opt/wam
 virtualenv_path="$virtualenv_base/venv"
 virtualenv_activate_script="$virtualenv_path/bin/activate"
+# Keep the watchmaker clone and the uv cache on /var/tmp, which spel images
+# mount on a separate volume, so they do not fill the small root volume.
+watchmaker_src_dir=/var/tmp/watchmaker-src
+export UV_CACHE_DIR=/var/tmp/uv-cache
 
 # Split args once and pass as a safe argv array where needed.
 read -r -a args <<< "${args}"
@@ -615,8 +619,8 @@ install-docker() {
 
 # shellcheck disable=SC2317,SC2329
 clone-watchmaker() {
-  rm -rf watchmaker
-  git clone "$GIT_REPO" --recursive
+  rm -rf "$watchmaker_src_dir"
+  git clone "$GIT_REPO" --recursive "$watchmaker_src_dir"
 }
 
 install-uv() {
@@ -668,7 +672,7 @@ install-watchmaker-from-git() {
   # Clone watchmaker
   try_cmd 3 clone-watchmaker
 
-  cd watchmaker
+  cd "$watchmaker_src_dir"
   if [[ -n "$GIT_REF" ]]; then
     # decide whether to switch to pull request or a branch
     num_re='^[0-9]+$'
