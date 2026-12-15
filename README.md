@@ -55,7 +55,7 @@ aws_instance.source_build["centos9stream"]: Still creating... [1m10s elapsed]
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 0.13 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 4.0 |
 | <a name="requirement_http"></a> [http](#requirement\_http) | >= 3.0 |
@@ -65,7 +65,7 @@ aws_instance.source_build["centos9stream"]: Still creating... [1m10s elapsed]
 ## Providers
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="provider_aws"></a> [aws](#provider\_aws) | >= 4.0 |
 | <a name="provider_http"></a> [http](#provider\_http) | >= 3.0 |
 | <a name="provider_random"></a> [random](#provider\_random) | >= 3.0 |
@@ -74,7 +74,7 @@ aws_instance.source_build["centos9stream"]: Still creating... [1m10s elapsed]
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [aws_ami.amis](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/ami) | data source |
 | [aws_caller_identity.current](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/caller_identity) | data source |
 | [aws_iam_instance_profile.builds](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_instance_profile) | data source |
@@ -86,7 +86,7 @@ aws_instance.source_build["centos9stream"]: Still creating... [1m10s elapsed]
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_subnet_ids"></a> [subnet\_ids](#input\_subnet\_ids) | n/a | `list(string)` | n/a | yes |
 | <a name="input_assign_public_ip"></a> [assign\_public\_ip](#input\_assign\_public\_ip) | n/a | `bool` | `false` | no |
 | <a name="input_availability_zone"></a> [availability\_zone](#input\_availability\_zone) | n/a | `string` | `"us-east-1c"` | no |
@@ -122,7 +122,7 @@ aws_instance.source_build["centos9stream"]: Still creating... [1m10s elapsed]
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_build_date_hm"></a> [build\_date\_hm](#output\_build\_date\_hm) | n/a |
 | <a name="output_build_date_ymd"></a> [build\_date\_ymd](#output\_build\_date\_ymd) | n/a |
 | <a name="output_build_id"></a> [build\_id](#output\_build\_id) | n/a |
